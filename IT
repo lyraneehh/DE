@@ -27,3 +27,20 @@ user agent - using crawler user agents, python user agents
 source IP
 country
 TLS fingerprint - used commonly to prevent bots because although user agent could change, tls fingerprint, which is the tls cert that is negotiated pre connection
+
+
+=== GuardDuty logs show possible credential exfiltration from EC2 ==
+Triage guardduty findings: check affected account, region, ec2 instance ID, IAM role or access key involved, API calls made, timestamps,
+Pivot into cloudtrail, like for actions like createUSer, createkey, change policy, cerate instance, assumerole, 
+Inspect EC2 instance: then inspect EC2 instance for how it was accessed publicly,
+Check auth logs, VPC flow logs,
+of course isolate using security groups
+
+Service	Why it matters in an investigation
+IAM	Did they create users, access keys, roles, policies, or escalate privileges? This is usually the first thing attackers abuse.
+S3	Did they list buckets, download files, make buckets public, or delete data? This checks for data theft or exposure.
+Secrets Manager	Did they retrieve database passwords, API keys, tokens, or app secrets? This can lead to deeper compromise.
+EC2 snapshots	Did they create/copy/share EBS snapshots? Attackers may snapshot disks to steal data offline.
+KMS	Did they use or modify encryption keys? If they accessed KMS, they may have decrypted sensitive data.
+Lambda	Did they create/modify functions? Attackers may use Lambda for persistence, data theft, crypto mining, or stealthy execution.
+CloudTrail	Did they disable logging, delete trails, change log destinations, or stop monitoring? This suggests anti-forensics.
