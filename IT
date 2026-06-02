@@ -1,0 +1,29 @@
+How do you define high severity? 
+
+Whats the impact + Whats the confidence + how important it this asset.
+
+Low seveirty - malware blocked
+Medium severity - 
+
+
+=== API gateway ==
+
+Check if the JWT token was tampered with, if yes, then reject
+Check if token has expired,
+Perform rate limiting
+check if the token has the write scope to perform its action.
+check waf rules:
+  EXAMPLE:
+URL path - api request coming from 
+query parameters - suspicious injection type queries detected
+headers - 
+cookies - have the cookies been tampered with? are the cookies set with flags: Secure, HttpOnly, SameSite attributes
+HTTP method - normally its POST< but now its get?
+JSON body - what does this json body contain? something malicious?
+file uploads
+content type - for eaxmple, the login getway using application/json content type
+request size - the request size is too big
+user agent - using crawler user agents, python user agents
+source IP
+country
+TLS fingerprint - used commonly to prevent bots because although user agent could change, tls fingerprint, which is the tls cert that is negotiated pre connection
